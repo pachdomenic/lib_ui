@@ -185,6 +185,7 @@ void SideBarButton::paintEvent(QPaintEvent *e) {
 	}
 
 	if (_showIcon) {
+		const auto &icon = computeIcon();
 		const auto x = iconLeft();
 		const auto y = iconTop();
 		if (_active) {
