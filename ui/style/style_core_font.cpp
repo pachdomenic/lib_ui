@@ -47,6 +47,7 @@ constexpr auto kSubSuperMultiplier = 0.75;
 
 QString Custom;
 QString CustomMonospace;
+float64 CustomScale = 1.;
 
 } // namespace
 
@@ -61,6 +62,10 @@ void SetCustomFont(const QString &font) {
 
 void SetCustomMonospaceFont(const QString &font) {
 	CustomMonospace = font;
+}
+
+void SetCustomFontScale(double scale) {
+	CustomScale = std::clamp(scale, 0.5, 2.);
 }
 
 namespace internal {
@@ -329,7 +334,10 @@ struct Metrics {
 	} else {
 		font.setFamily("Google Sans"_q);
 	}
-	font.setPixelSize(size);
+	const auto scaled = (overriden || system) && (CustomScale != 1.);
+	font.setPixelSize(scaled
+		? std::max(int(base::SafeRound(size * CustomScale)), 1)
+		: size);
 
 	const auto adjust = (overriden || system);
 	const auto metrics = ComputeMetrics(font, adjust);

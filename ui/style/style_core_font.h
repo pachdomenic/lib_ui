@@ -22,6 +22,7 @@ namespace style {
 [[nodiscard]] const QString &SystemFontTag();
 void SetCustomFont(const QString &font);
 void SetCustomMonospaceFont(const QString &font);
+void SetCustomFontScale(double scale);
 [[nodiscard]] QString DefaultMonospaceFont();
 
 enum class FontFlag : uchar {
